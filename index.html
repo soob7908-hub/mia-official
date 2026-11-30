@@ -82,6 +82,8 @@ section{position:relative;width:100%;height:calc(var(--s) * var(--H));overflow:h
 .songs{--H:1760}
 .songs .head{--x:566;--y:80}
 .songs .song{position:absolute;left:calc(var(--s)*var(--x));top:calc(var(--s)*var(--y));display:flex;gap:calc(var(--s)*18);align-items:flex-start}
+.songs a.song{z-index:6;cursor:pointer}
+.songs a.song:hover .name{text-decoration:underline;text-underline-offset:calc(var(--s)*8)}
 .songs .dot{flex:none;width:calc(var(--s)*46);height:calc(var(--s)*46);border-radius:50%;margin-top:calc(var(--s)*6);
   background:radial-gradient(circle at 50% 50%,#050303 0 28%,#4a0d12 52%,#8e1c24 78%,#4a0d12 100%)}
 .songs .name{font-size:calc(var(--s)*60);font-weight:300;line-height:1;white-space:nowrap}
@@ -99,43 +101,49 @@ section{position:relative;width:100%;height:calc(var(--s) * var(--H));overflow:h
   section{height:auto!important;padding:0 0 calc(var(--s)*60)}
   .a,.prog li,.songs .song{position:static;width:auto;height:auto}
   /* hero */
-  .hero{position:relative;min-height:calc(var(--s)*680);padding:0}
-  .hero .photo{position:absolute;inset:0 0 auto 0;width:100%;height:calc(var(--s)*560);-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
-  .hero .photo img{object-position:center top}
-  .hero .r1{position:absolute;right:0;top:0;width:calc(var(--s)*140);height:calc(var(--s)*140)}
-  .hero .r2{display:none}
-  .hero .yt{position:absolute;right:calc(var(--s)*20);top:calc(var(--s)*24)}
+  .hero{position:relative;height:calc(var(--s)*650)!important;min-height:0;padding:0}
+  .hero .photo{position:absolute;left:0;top:0;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent);mask-image:linear-gradient(180deg,#000 86%,transparent)}
+  .hero .photo img{width:100%;height:auto;object-fit:initial}
+  .hero .r1{position:absolute;left:auto;right:0;top:0;width:calc(var(--s)*140);height:calc(var(--s)*150)}
+  .hero .r2,.hero .r3{display:none}
+  .hero .yt{position:absolute;left:auto;right:calc(var(--s)*16);top:calc(var(--s)*22);z-index:20}
   .hero .yt img{width:calc(var(--s)*96)}
-  .hero .M{position:absolute;left:calc(var(--s)*130);top:calc(var(--s)*420);font-size:calc(var(--s)*210)}
-  .hero .IA{position:absolute;left:calc(var(--s)*270);top:calc(var(--s)*480);font-size:calc(var(--s)*100)}
-  .hero .tag{position:absolute;left:calc(var(--s)*268);top:calc(var(--s)*588);font-size:calc(var(--s)*16)}
+  .hero .M{position:absolute;left:calc(var(--s)*30);top:calc(var(--s)*430);font-size:calc(var(--s)*190)}
+  .hero .IA{position:absolute;left:calc(var(--s)*263);top:calc(var(--s)*470);font-size:calc(var(--s)*127)}
+  .hero .tag{position:absolute;left:calc(var(--s)*274);top:calc(var(--s)*583);font-size:calc(var(--s)*14)}
   .star{width:calc(var(--s)*56);height:calc(var(--s)*56)}
   .star.sm{width:calc(var(--s)*20);height:calc(var(--s)*20)}
   .hero .tag .star{width:calc(var(--s)*18);height:calc(var(--s)*18)}
   .h2{gap:calc(var(--s)*14);padding:0 calc(var(--s)*20)}
   .h2 .t{font-size:calc(var(--s)*26)}
   .h2 .t .script{font-size:calc(var(--s)*38);width:calc(var(--s)*var(--cw,110)*.46);margin-right:0;top:calc(var(--s)*(-2 + var(--dy,0)*.46));-webkit-text-stroke:calc(var(--s)*1.2) #fff}
+  /* sections 2-4: cùng bố cục với bản máy tính, thu nhỏ theo toạ độ riêng cho điện thoại */
+  .prog,.alb,.songs{padding:0}
+  .prog{height:calc(var(--s)*520)!important}
+  .alb{height:calc(var(--s)*615)!important}
+  .songs{height:calc(var(--s)*640)!important}
+  .prog .a,.alb .a,.songs .a{position:absolute;left:calc(var(--s)*var(--x));top:calc(var(--s)*var(--y));width:calc(var(--s)*var(--w,0));height:calc(var(--s)*var(--h,0))}
+  .prog .a.auto,.alb .a.auto,.songs .a.auto{width:auto;height:auto}
+  .prog li{position:absolute;left:calc(var(--s)*var(--mx));top:calc(var(--s)*var(--my));font-size:calc(var(--s)*12.5)}
+  .alb .a.it{left:calc(var(--s)*var(--mx));top:calc(var(--s)*var(--my));font-size:calc(var(--s)*22)}
+  .alb .it b{font-size:calc(var(--s)*11);margin-top:calc(var(--s)*4)}
+  .songs .song{position:absolute;left:calc(var(--s)*var(--mx));top:calc(var(--s)*var(--my));gap:calc(var(--s)*8)}
+  .songs .dot{width:calc(var(--s)*22);height:calc(var(--s)*22);margin-top:calc(var(--s)*3)}
+  .songs .name{font-size:calc(var(--s)*22);white-space:nowrap}
+  .songs .name small{font-size:calc(var(--s)*13)}
   /* programs */
-  .prog{padding-top:calc(var(--s)*50)}
-  .prog .photo{position:relative;width:100%;height:calc(var(--s)*300);margin-top:calc(var(--s)*30);order:3}
-  .prog{display:flex;flex-direction:column}
-  .prog ul{padding:calc(var(--s)*28) calc(var(--s)*20) 0;display:flex;flex-direction:column;gap:calc(var(--s)*18)}
-  .prog li{font-size:calc(var(--s)*17)}
+  .prog .head,.alb .head,.songs .head{--x:0;--y:30}
+  .prog .bgr{--x:190;--y:90;--w:240;--h:230}
+  .prog .photo{--x:175;--y:90;--w:270;--h:400;-webkit-mask-image:none;mask-image:none}
+  .prog .photo img{width:100%;height:auto}
   /* albums */
-  .alb{padding-top:calc(var(--s)*50)}
-  .alb .cover{height:calc(var(--s)*140);margin:calc(var(--s)*28) calc(var(--s)*20) 0;width:auto}
-  .alb .it{padding:calc(var(--s)*22) calc(var(--s)*20) 0;font-size:calc(var(--s)*30)}
-  .alb .it b{font-size:calc(var(--s)*14)}
-  .alb .photo{height:calc(var(--s)*260);margin-top:calc(var(--s)*28)}
+  .alb .cover{--x:0;--y:130;--w:215;--h:110}
+  .alb .photo{--x:110;--y:362;--w:320;--h:232}
   /* songs */
-  .songs{padding-top:calc(var(--s)*50)}
-  .songs .song{display:flex;padding:calc(var(--s)*16) calc(var(--s)*20) 0;gap:calc(var(--s)*12)}
-  .songs .dot{width:calc(var(--s)*26);height:calc(var(--s)*26);margin-top:calc(var(--s)*4)}
-  .songs .name{font-size:calc(var(--s)*28);white-space:normal}
-  .songs .name small{font-size:calc(var(--s)*18)}
-  .songs .wide{margin:calc(var(--s)*24) 0 0;height:calc(var(--s)*210)}
-  .songs .b1,.songs .b2{display:none}
-  .songs .port{height:calc(var(--s)*220);margin:calc(var(--s)*16) calc(var(--s)*20) 0;width:auto}
+  .songs .wide{--x:16;--y:306;--w:250;--h:90}
+  .songs .b1{--x:262;--y:322;--w:62;--h:120}
+  .songs .b2{--x:100;--y:394;--w:224;--h:48}
+  .songs .port{--x:275;--y:345;--w:120;--h:190}
 }
 </style>
 </head>
@@ -182,18 +190,18 @@ section{position:relative;width:100%;height:calc(var(--s) * var(--H));overflow:h
   <div class="a photo"><img src="img/program.webp" alt="MIA"></div>
   <div class="a auto head h2">
     <svg class="star"><use href="#burst"/></svg>
-    <div class="t"><span class="l"><span class="script" style="--cw:56;--dy:7">C</span>HƯƠNG TRÌNH</span><span class="l">ĐÃ THAM GIA:</span></div>
+    <div class="t"><span class="l"><span class="script" style="--cw:56;--dy:4">C</span>HƯƠNG TRÌNH</span><span class="l">ĐÃ THAM GIA:</span></div>
   </div>
   <ul>
-    <li style="--x:246;--y:363">Gương mặt thân quen 2014</li>
-    <li style="--x:304;--y:430">Dám chinh phục ước mơ</li>
-    <li style="--x:378;--y:496">Người nghệ sĩ đa tài 2016</li>
-    <li style="--x:434;--y:563">Sao là sao</li>
-    <li style="--x:515;--y:629">The Remix 2017</li>
-    <li style="--x:630;--y:696">Ca sĩ giấu mặt</li>
-    <li style="--x:591;--y:762">Gương mặt thân quen 2019</li>
-    <li style="--x:534;--y:829">Rap Việt 2020</li>
-    <li style="--x:461;--y:896">Biệt đội tài năng</li>
+    <li style="--x:246;--y:363;--mx:16;--my:150">Gương mặt thân quen 2014</li>
+    <li style="--x:304;--y:430;--mx:23;--my:186">Dám chinh phục ước mơ</li>
+    <li style="--x:378;--y:496;--mx:32;--my:222">Người nghệ sĩ đa tài 2016</li>
+    <li style="--x:434;--y:563;--mx:38;--my:258">Sao là sao</li>
+    <li style="--x:515;--y:629;--mx:48;--my:294">The Remix 2017</li>
+    <li style="--x:630;--y:696;--mx:62;--my:330">Ca sĩ giấu mặt</li>
+    <li style="--x:591;--y:762;--mx:57;--my:366">Gương mặt thân quen 2019</li>
+    <li style="--x:534;--y:829;--mx:50;--my:402">Rap Việt 2020</li>
+    <li style="--x:461;--y:896;--mx:42;--my:438">Biệt đội tài năng</li>
   </ul>
 </section>
 
@@ -205,10 +213,10 @@ section{position:relative;width:100%;height:calc(var(--s) * var(--H));overflow:h
     <svg class="star"><use href="#burst"/></svg>
     <div class="t"><span class="l"><span class="script" style="--cw:86">A</span>LBUM &amp;</span><span class="l">SẢN PHẨM ÂM NHẠC:</span></div>
   </div>
-  <div class="a auto it" style="--x:1037;--y:316">R.E.D<b>ALBUM</b></div>
-  <div class="a auto it" style="--x:1344;--y:306">Thấy lại<br>ký ức<b>ALBUM</b></div>
-  <div class="a auto it" style="--x:203;--y:664">Mưa<b>MINI ALBUM</b></div>
-  <div class="a auto it" style="--x:519;--y:664">Screaming<br>On<b>ALBUM</b></div>
+  <div class="a auto it" style="--x:1037;--y:316;--mx:232;--my:138">R.E.D<b>ALBUM</b></div>
+  <div class="a auto it" style="--x:1344;--y:306;--mx:232;--my:190">Thấy lại<br>ký ức<b>ALBUM</b></div>
+  <div class="a auto it" style="--x:203;--y:664;--mx:16;--my:285">Mưa<b>MINI ALBUM</b></div>
+  <div class="a auto it" style="--x:519;--y:664;--mx:130;--my:285">Screaming<br>On<b>ALBUM</b></div>
 </section>
 
 <!-- ============ 4. CA KHÚC ============ -->
@@ -220,14 +228,14 @@ section{position:relative;width:100%;height:calc(var(--s) * var(--H));overflow:h
 
   <div class="a auto head h2">
     <svg class="star"><use href="#burst"/></svg>
-    <div class="t"><span class="l"><span class="script" style="--cw:105;--dy:2">M</span>ỘT SỐ CA KHÚC</span><span class="l">ĐÃ ĐƯỢC PHÁT HÀNH:</span></div>
+    <div class="t"><span class="l"><span class="script" style="--cw:105;--dy:-1">M</span>ỘT SỐ CA KHÚC</span><span class="l">ĐÃ ĐƯỢC PHÁT HÀNH:</span></div>
   </div>
 
-  <div class="song" style="--x:164;--y:374"><i class="dot"></i><div class="name">Tan Vỡ<small>(Imma Heartbreaker)</small></div></div>
-  <div class="song" style="--x:726;--y:574"><i class="dot"></i><div class="name">Một Lần Thôi<small>– kết hợp Daniel Mastro</small></div></div>
-  <div class="song" style="--x:1234;--y:834"><i class="dot"></i><div class="name">Đừng Hỏi Vì Sao</div></div>
-  <div class="song" style="--x:498;--y:1316"><i class="dot"></i><div class="name">Sợ</div></div>
-  <div class="song" style="--x:1034;--y:1588"><i class="dot"></i><div class="name">Yêu Anh</div></div>
+  <a class="song" href="https://www.youtube.com/watch?v=vWyxTFyXSLs" target="_blank" rel="noopener" style="--x:164;--y:374;--mx:16;--my:130"><i class="dot"></i><div class="name">Tan Vỡ<small>(Imma Heartbreaker)</small></div></a>
+  <div class="song" style="--x:726;--y:574;--mx:92;--my:205"><i class="dot"></i><div class="name">Một Lần Thôi<small>– kết hợp Daniel Mastro</small></div></div>
+  <div class="song" style="--x:1234;--y:834;--mx:150;--my:268"><i class="dot"></i><div class="name">Đừng Hỏi Vì Sao</div></div>
+  <div class="song" style="--x:498;--y:1316;--mx:90;--my:470"><i class="dot"></i><div class="name">Sợ</div></div>
+  <div class="song" style="--x:1034;--y:1588;--mx:200;--my:560"><i class="dot"></i><div class="name">Yêu Anh</div></div>
 </section>
 
 <script>
