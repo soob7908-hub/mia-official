@@ -13,7 +13,7 @@
 <style>
 :root{
   --bg:#aeb8d7;
-  --red:#f1f0f4;
+  --red:#6a78a2;
   --s:calc(100vw / 1920);
   /* chỉnh cỡ chữ kiểu (Imperial Script) ở đây */
   --bigM:474;    /* chữ M lớn ở đầu trang */
@@ -43,15 +43,15 @@ section{position:relative;width:100%;height:calc(var(--s) * var(--H));overflow:h
 .h2 .t{font-weight:800;font-size:calc(var(--s)*58);line-height:.95;text-transform:uppercase;letter-spacing:-.01em}
 .h2 .t .script{font-size:calc(var(--s)*var(--cap));line-height:0;display:inline-block;width:calc(var(--s)*var(--cw,110));margin-right:0;text-align:left;position:relative;top:calc(var(--s)*(-6 + var(--dy,0)));-webkit-text-stroke:calc(var(--s)*2.6) #fff;text-transform:none;font-weight:400}
 .h2 .t span.l{display:block;white-space:nowrap}
-.grad-r{background:linear-gradient(90deg,#f3f2f6 0%,rgba(243,242,246,.6) 45%,rgba(174,184,215,0) 100%)}
+.grad-r{background:linear-gradient(90deg,#62719d 0%,rgba(106,120,162,.62) 45%,rgba(174,184,215,0) 100%)}
 
 /* ---------- 1. hero ---------- */
 .hero{--H:1086}
 .hero .photo{--x:-30;--y:4;--w:1100;--h:1118}
 .hero .photo img{width:100%;height:100%;object-fit:contain;object-position:left top}
-.hero .r3{--x:0;--y:262;--w:330;--h:250;background:linear-gradient(90deg,#f3f2f6 0%,#f3f2f6 30%,rgba(243,242,246,.45) 65%,rgba(243,242,246,0) 100%)}
-.hero .r1{--x:1596;--y:0;--w:324;--h:335;background:linear-gradient(180deg,#f3f2f6,rgba(243,242,246,.4) 60%,rgba(174,184,215,0))}
-.hero .r2{--x:960;--y:570;--w:757;--h:516;background:linear-gradient(180deg,rgba(174,184,215,0) 0%,rgba(230,230,237,.55) 55%,#e6e6ed 100%)}
+.hero .r3{--x:0;--y:262;--w:330;--h:250;background:linear-gradient(90deg,#62719d 0%,#6a78a2 30%,rgba(106,120,162,.45) 65%,rgba(106,120,162,0) 100%)}
+.hero .r1{--x:1596;--y:0;--w:324;--h:335;background:linear-gradient(180deg,#62719d,rgba(106,120,162,.5) 55%,rgba(174,184,215,0))}
+.hero .r2{--x:960;--y:570;--w:757;--h:516;background:linear-gradient(180deg,rgba(174,184,215,0) 0%,rgba(140,152,190,.6) 55%,#6c7ba4 100%)}
 .hero .yt{--x:1597;--y:125;z-index:20;padding:8px;margin:-8px;cursor:pointer;display:block;line-height:0}
 .hero .r1,.hero .r2,.hero .r3,.hero .photo,.hero h1,.hero .tag{pointer-events:none}
 .hero .yt img{width:calc(var(--s)*193);height:auto}
@@ -62,7 +62,7 @@ section{position:relative;width:100%;height:calc(var(--s) * var(--H));overflow:h
 /* ---------- 2. programs ---------- */
 .prog{--H:1060}
 .prog .head{--x:166;--y:150}
-.prog .bgr{--x:826;--y:0;--w:780;--h:500;background:linear-gradient(180deg,#f3f2f6,rgba(243,242,246,.4) 55%,rgba(174,184,215,0))}
+.prog .bgr{--x:826;--y:0;--w:780;--h:500;background:linear-gradient(180deg,#62719d,rgba(106,120,162,.5) 55%,rgba(174,184,215,0))}
 .prog .photo{--x:790;--y:0;--w:1030;--h:1060}
 .prog .photo img{width:100%;height:auto}
 .prog ul{list-style:none}
@@ -90,8 +90,8 @@ section{position:relative;width:100%;height:calc(var(--s) * var(--H));overflow:h
 .songs .name small{display:block;font-size:calc(var(--s)*38);margin-top:calc(var(--s)*4)}
 .songs .wide{--x:91;--y:776;--w:1112;--h:401}
 .songs .wide img{width:100%;height:100%;object-fit:cover}
-.songs .b1{--x:1203;--y:894;--w:230;--h:392;background:linear-gradient(90deg,#e5e5ec,#fbfbfc)}
-.songs .b2{--x:524;--y:1176;--w:910;--h:110;background:linear-gradient(90deg,rgba(174,184,215,0),#c8cadb 50%,#e6e6ed)}
+.songs .b1{--x:1203;--y:894;--w:230;--h:392;background:linear-gradient(90deg,#62719d,#6a78a2)}
+.songs .b2{--x:524;--y:1176;--w:910;--h:110;background:linear-gradient(90deg,rgba(174,184,215,0),#8791b6 50%,#6a78a2)}
 .songs .port{--x:1285;--y:996;--w:402;--h:560;z-index:5}
 .songs .port img{width:100%;height:100%;object-fit:cover;object-position:top}
 
@@ -127,7 +127,6 @@ section{position:relative;width:100%;height:calc(var(--s) * var(--H));overflow:h
   .prog li{position:absolute;left:calc(var(--s)*var(--mx));top:calc(var(--s)*var(--my));font-size:calc(var(--s)*12.5)}
   .alb .a.it{left:calc(var(--s)*var(--mx));top:calc(var(--s)*var(--my));font-size:calc(var(--s)*22)}
   .alb .it b{font-size:calc(var(--s)*11);margin-top:calc(var(--s)*4)}
-  .alb .it.cov{color:#1f2447}
   .songs .song{position:absolute;left:calc(var(--s)*var(--mx));top:calc(var(--s)*var(--my));gap:calc(var(--s)*8)}
   .songs .dot{width:calc(var(--s)*22);height:calc(var(--s)*22);margin-top:calc(var(--s)*3)}
   .songs .name{font-size:calc(var(--s)*22);white-space:nowrap}
